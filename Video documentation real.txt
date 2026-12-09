@@ -1,0 +1,61 @@
+Video documentation real
+
+Robot is very jittery in comparison to the simulation
+
+Fail
+1: bottle tips over
+3: bottle tips over
+4: bottle tips over
+5: bottle tips over
+6: bottle tips over
+7: bottle tips over
+8: bottle tips over
+10: struggles to grip and then bottle tips over
+11: bottle tips over
+12: bottle tips over
+13: bottle tips over
+15: bottle tips over
+18: Drops it from a Little higher up and then bottle tips over
+19: bottle tips over
+21: bottle tips over and also the crate gets moved slightly
+25: bottle tips over
+28: pushes crate slightly and then bottle tips over
+35: bottle tips over
+44: bottle tips over
+45: bottle tips over
+48: bottle tips over
+
+Success
+2: struggles to grip first and then succeeds
+9: success
+14: success
+16: success
+17: success
+20: success
+22: success, but slightly Moves the box
+23: success
+24: success
+26: success
+27: success
+29: success
+30: success
+31: success
+32: success
+33: success
+34: success
+36: success
+37: success
+38: success
+39: success
+40: success
+41: bottle just stands because of the box wall --> fail
+42: success
+43: success
+46: success
+47: success
+
+
+
+
+
+

@@ -1,0 +1,50 @@
+Video documentation Sim
+
+missing (?): 1, 2, 5, 8, 10, 20, 28, 32, 39, 43, 44, 54 --> but also no data
+
+Fails
+11: fails to pickup first and then drops the item with high rotation
+13: drops with high rotation
+14: drops with high rotation
+16: drops with high rotation
+17: drops with high rotation
+18: drops with high rotation
+19: drops with high rotation
+22: drops with high rotation
+23: fails to pickup first and theb drops with high rotation
+25: didnt grap properly and drops out of sight (cube green from here on)
+26: drops with high Rotation (might be considered as success though)
+29: drops with high rotation
+34: might be considered as success
+35: looks away shortly and drops with high rotation
+37: drops with high rotation
+38: looks away shortly and drops with high rotation
+40: didnt grap properly and drops with high rotation
+41: drops with high rotation
+42: drops with high Rotation, almost out of sight
+45: didnt grap properly and drops with high rotation
+46: drops with high rotation
+47: graps into the crate partially and almost tips it over, drops with high rotation
+50: drops with high rotation
+51: look away shortly, didnt grap properly and drops with high rotation
+53: left hand moves much, didnt grap properly and drops with high rotation
+55: looks away shortly, struggles to grip and drops with high Rotation almost out of sight
+
+Success
+3: fails to grip twice
+4: might be considered as fail
+6: wiggles a Little on landing
+7: struggles to grip
+9: flat drop
+12: Pretty much flat drop
+15: Pretty much flat drop
+21: Pretty much flat drop
+24: flat drop
+27: Pretty much flat drop
+30: struggles to grip, Pretty much flat drop
+31: Pretty much flat drop
+33: Pretty much flat drop
+36: Pretty much flat drop
+48: struggles to grip, Pretty much flat drop
+49: Drops out of sight -> might be considered as fail just like 25
+52: strugglss to grip and touches the crate first, Drops out of sight (like 25)
