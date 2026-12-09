@@ -1,7 +1,5 @@
 Video documentation Sim
 
-missing (?): 1, 2, 5, 8, 10, 20, 28, 32, 39, 43, 44, 54 --> but also no data
-
 Fails
 11: fails to pickup first and then drops the item with high rotation
 13: drops with high rotation
@@ -12,7 +10,7 @@ Fails
 19: drops with high rotation
 22: drops with high rotation
 23: fails to pickup first and theb drops with high rotation
-25: didnt grap properly and drops out of sight (cube green from here on)
+25: didnt grap properly and drops out of sight (cube green from here on) --> removed
 26: drops with high Rotation (might be considered as success though)
 29: drops with high rotation
 34: might be considered as success
@@ -32,7 +30,7 @@ Fails
 
 Success
 3: fails to grip twice
-4: might be considered as fail
+4: success
 6: wiggles a Little on landing
 7: struggles to grip
 9: flat drop
@@ -46,5 +44,8 @@ Success
 33: Pretty much flat drop
 36: Pretty much flat drop
 48: struggles to grip, Pretty much flat drop
-49: Drops out of sight -> might be considered as fail just like 25
-52: strugglss to grip and touches the crate first, Drops out of sight (like 25)
+49: Drops out of sight -> might be considered as fail just like 25 --> removed
+52: strugglss to grip and touches the crate first, Drops out of sight (like 25) --> removed
+
+Removed because the object is dropped out of sight
+25, 49, 52
