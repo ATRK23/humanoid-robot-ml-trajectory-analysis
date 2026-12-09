@@ -48,7 +48,7 @@ Success
 38: success
 39: success
 40: success
-41: bottle just stands because of the box wall --> fail
+41: bottle just stands because of the box wall --> fail (relabled)
 42: success
 43: success
 46: success
