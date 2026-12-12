@@ -1,4 +1,0 @@
-feature,coef_standardised,odds_ratio_per_sd,overlap_pct
-e_transport_dist,0.4799,1.6159,22.7
-t_act_sh_r_at50,0.2529,1.2878,36.4
-e_sh_r_at_grasp,0.2228,1.2496,31.8
