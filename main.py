@@ -1,28 +1,18 @@
+import argparse
 from pathlib import Path
 import pandas as pd
 
 from src.preprocess import preprocess_episode
-from src.feature_extraction import FEATURES, extract_features, analyze_features
-from src.classifier import (
-    evaluate_classifiers,
-    evaluate_ablation,
-    evaluate_cross_domain,
-    evaluate_nested_cv
-)
-from src.classifier import (
-    train_final_classifier,
-    predict_episode
-)
-
-
+from src.feature_extraction import extract_features
+from src.classifier import train_classifiers, predict_episode
 from data.excluded_episodes import EXCLUDED_EPISODES
 
-import numpy as np
-
-DATA_DIR = Path("data")
+DATA_DIR = Path(__file__).resolve().parent / "data"
 
 
 def load_dataset():
+    """Load and preprocess all labeled training episodes."""
+
     episodes = []
 
     for dataset in ["real", "simulation"]:
@@ -34,89 +24,59 @@ def load_dataset():
 
                 relative_path = file.relative_to(DATA_DIR).as_posix()
 
-                # Skip excluded episodes
                 if relative_path in EXCLUDED_EPISODES:
                     continue
 
-                # Preprocessing
                 trajectory, active_arm, duration = preprocess_episode(file)
-
-                # Feature extraction
                 features = extract_features(trajectory)
 
-                # Episode information
-                features["episode"] = file.stem
-                features["dataset"] = dataset
-                features["active_arm"] = active_arm
-                features["duration"] = duration
-                features["label"] = 1 if label == "success" else 0
+                features.update({
+                    "episode": file.stem,
+                    "dataset": dataset,
+                    "active_arm": active_arm,
+                    "duration": duration,
+                    "label": int(label == "success")
+                })
 
                 episodes.append(features)
+
+    if not episodes:
+        raise ValueError(f"No training episodes found in {DATA_DIR}")
 
     return pd.DataFrame(episodes)
 
 
-if __name__ == "__main__":
-
-    df = load_dataset()
-
-    print(df.head())
-    print("\nDataset shape:", df.shape)
-
-    print("\nEpisode distribution:")
-    print(df.groupby(["dataset", "label"]).size())
-
-    print("\nMissing values:")
-    print(df.isna().sum())
-    
-    print("\nNumber of features:", len(FEATURES))
-    print("\nFeature statistics:")
-    print(df[FEATURES].describe().round(3))
-    
-    print("All features are finite:",
-      np.isfinite(df[FEATURES].to_numpy()).all())
-    
-    # Baseline classification
-    evaluate_classifiers(df)
-
-    # Feature ablation and combinations
-    evaluate_ablation(df)
-
-    # Cross-domain validation: all features
-    print("\n--- Cross-domain: All features ---")
-    evaluate_cross_domain(df)
-
-    # Cross-domain validation: arm features
-    arm_features = [
-        f for f in FEATURES
-        if f.startswith("arm_")
-    ]
-
-    print("\n--- Cross-domain: Arm features ---")
-    evaluate_cross_domain(df, arm_features)
-    
-        # Previous experiments
-    # evaluate_classifiers(df)
-    # evaluate_ablation(df)
-    # evaluate_cross_domain(df)
-
-    # Nested cross-validation
-    evaluate_nested_cv(df)
-    
-        # Final classifier
-    model = train_final_classifier(df)
-
-    # Prediction test on one CSV
-    test_file = next(
-        (DATA_DIR / "real" / "csv" / "success").glob("*.csv")
+def main():
+    parser = argparse.ArgumentParser(
+        description="Robot trajectory classification"
     )
 
-    result = predict_episode(model, test_file)
+    parser.add_argument(
+        "csv", nargs="*", type=Path,
+        help="CSV episodes to classify"
+    )
 
-    print("\nPrediction example:")
-    print("Episode:", test_file.name)
+    args = parser.parse_args()
 
-    for key, value in result.items():
-        print(f"{key}: {value}")
-    
-    #analyze_features(df)
+    for csv_path in args.csv:
+        if not csv_path.is_file():
+            parser.error(f"CSV file not found: {csv_path}")
+
+    df = load_dataset()
+    models = train_classifiers(df)
+
+    print(f"{len(models)} classifiers trained on {len(df)} episodes.")
+
+    for csv_path in args.csv:
+        result = predict_episode(models, csv_path)
+
+        print(f"\nEpisode: {csv_path.name}")
+
+        for name, prediction in result["predictions"].items():
+            print(f"  {name:22} {prediction}")
+
+        print(f"  Final prediction: {result['label']}")
+        print(f"  Decision score: {result['decision_score']:.3f}")
+
+if __name__ == "__main__":
+    main()
