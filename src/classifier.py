@@ -57,7 +57,8 @@ def predict_episode(models, csv_path):
     """Predict an episode with each classifier."""
 
     trajectory, active_arm, duration = preprocess_episode(csv_path)
-    X = pd.DataFrame([extract_features(trajectory)])[FINAL_FEATURES]
+    features = extract_features(trajectory)
+    X = pd.DataFrame([features])[FINAL_FEATURES]
 
     predictions = {}
 
@@ -66,6 +67,7 @@ def predict_episode(models, csv_path):
         predictions[name] = "Success" if prediction == 1 else "Fail"
 
     return {
+        "features": features,
         "prediction": int(models["SVM"].predict(X)[0]),
         "label": predictions["SVM"],
         "decision_score": float(models["SVM"].decision_function(X)[0]),

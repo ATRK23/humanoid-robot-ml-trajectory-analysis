@@ -5,6 +5,8 @@ import pandas as pd
 from src.preprocess import preprocess_episode
 from src.feature_extraction import extract_features
 from src.classifier import train_classifiers, predict_episode
+from src.clustering import train_clustering, predict_cluster
+
 from data.excluded_episodes import EXCLUDED_EPISODES
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
@@ -64,11 +66,18 @@ def main():
 
     df = load_dataset()
     models = train_classifiers(df)
+    
+    cluster_model = train_clustering(df)
 
     print(f"{len(models)} classifiers trained on {len(df)} episodes.")
 
     for csv_path in args.csv:
         result = predict_episode(models, csv_path)
+        
+        cluster_result = predict_cluster(
+            cluster_model,
+            result["features"]
+)
 
         print(f"\nEpisode: {csv_path.name}")
 
@@ -77,6 +86,8 @@ def main():
 
         print(f"  Final prediction: {result['label']}")
         print(f"  Decision score: {result['decision_score']:.3f}")
+        print(f"  Cluster: {cluster_result['cluster']}")
+        print(f"  Behavior: {cluster_result['cluster_label']}")
 
 if __name__ == "__main__":
     main()
