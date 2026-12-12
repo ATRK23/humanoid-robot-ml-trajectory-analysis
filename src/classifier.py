@@ -5,8 +5,12 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import StratifiedKFold, cross_val_predict
 
-from src.preprocess import preprocess_episode
+from src.preprocess import (
+    load_active_trajectory,
+    resample_trajectory
+)
 from src.feature_extraction import extract_features
 
 
@@ -56,8 +60,14 @@ def train_classifiers(df):
 def predict_episode(models, csv_path):
     """Predict an episode with each classifier."""
 
-    trajectory, active_arm, duration = preprocess_episode(csv_path)
-    features = extract_features(trajectory)
+    trajectory, active_arm, duration = load_active_trajectory(
+        csv_path
+    )
+
+    features = extract_features(
+        resample_trajectory(trajectory)
+    )
+
     X = pd.DataFrame([features])[FINAL_FEATURES]
 
     predictions = {}
@@ -67,11 +77,49 @@ def predict_episode(models, csv_path):
         predictions[name] = "Success" if prediction == 1 else "Fail"
 
     return {
-        "features": features,
         "prediction": int(models["SVM"].predict(X)[0]),
         "label": predictions["SVM"],
         "decision_score": float(models["SVM"].decision_function(X)[0]),
         "predictions": predictions,
         "active_arm": active_arm,
-        "duration": duration
+        "duration": duration,
+        "features": features,
+        "trajectory": trajectory
     }
+    
+def fit_success_calibrator(model, df):
+    """Calibrate SVM decision scores using out-of-fold predictions."""
+
+    X = df[FINAL_FEATURES]
+    y = df["label"].astype(int)
+
+    strata = (
+        df["dataset"].astype(str)
+        + "_"
+        + y.astype(str)
+    )
+
+    cv = StratifiedKFold(
+        n_splits=4,
+        shuffle=True,
+        random_state=42
+    )
+
+    splits = list(cv.split(X, strata))
+
+    scores = cross_val_predict(
+        model,
+        X,
+        y,
+        cv=splits,
+        method="decision_function"
+    )
+
+    calibrator = LogisticRegression(max_iter=1000)
+
+    calibrator.fit(
+        scores.reshape(-1, 1),
+        y
+    )
+
+    return calibrator

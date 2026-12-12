@@ -30,17 +30,26 @@ def arm_columns(short, side):
     return ([f'observation.state.{short}_{j}' for j in ARM_JOINTS]
             + [f'observation.state.{side}_{j}' for j in HAND_JOINTS])
 
-
-def preprocess_episode(csv_path, n_points=300):
+def load_active_trajectory(csv_path):
     """Preprocess one labeled or unlabeled CSV, without knowing its domain."""
     df = harmonize_columns(pd.read_csv(csv_path))
     left_cols = arm_columns('l', 'left')
     right_cols = arm_columns('r', 'right')
     required = ['timestamp'] + left_cols + right_cols
+    missing = [column for column in required if column not in df.columns]
+
+    if missing:
+        raise ValueError(f'Missing columns in {csv_path}: {missing}')
+
+    if df.columns.duplicated().any():
+        raise ValueError(f'Duplicate column names in {csv_path}')
     df = df[required].apply(pd.to_numeric, errors='raise')
     df = df.sort_values('timestamp').reset_index(drop=True)
 
-    if len(df) < 2 or not np.isfinite(df.to_numpy()).all():
+    if len(df) < 4:
+        raise ValueError(f'At least 4 samples required in {csv_path}')
+
+    if not np.isfinite(df.to_numpy()).all():
         raise ValueError(f'Invalid or missing data in {csv_path}')
     if (df['timestamp'].diff().dropna() <= 0).any():
         raise ValueError(f'Duplicate timestamps in {csv_path}')
@@ -57,14 +66,43 @@ def preprocess_episode(csv_path, n_points=300):
     else:
         trajectory, active_arm = right, 'right'
 
-    # Resample along relative time, keeping original joint values and duration.
-    time = df['timestamp'].to_numpy()
+    time = df["timestamp"].to_numpy()
     duration = time[-1] - time[0]
-    relative_time = (time - time[0]) / duration
+
+    trajectory.index = time - time[0]
+    trajectory.index.name = "time_seconds"
+
+    return trajectory, active_arm, duration
+
+
+def resample_trajectory(trajectory, n_points=300):
+    """Resample an active-arm trajectory along relative time."""
+
+    time = trajectory.index.to_numpy()
+    relative_time = time / time[-1]
+
     new_time = np.linspace(0, 1, n_points)
+
     resampled = pd.DataFrame(index=new_time)
-    resampled.index.name = 'relative_time'
+    resampled.index.name = "relative_time"
+
     for joint in JOINTS:
-        resampled[joint] = np.interp(new_time, relative_time, trajectory[joint])
+        resampled[joint] = np.interp(
+            new_time,
+            relative_time,
+            trajectory[joint]
+        )
+
+    return resampled
+
+
+def preprocess_episode(csv_path, n_points=300):
+    """Preprocess an episode for classification and clustering."""
+
+    trajectory, active_arm, duration = load_active_trajectory(
+        csv_path
+    )
+
+    resampled = resample_trajectory(trajectory, n_points)
 
     return resampled, active_arm, duration
