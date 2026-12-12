@@ -1,0 +1,4 @@
+feature,coef_standardised,odds_ratio_per_sd,overlap_pct
+x_bad_landing,-0.984,0.3738,4.5
+e_transport_dist,0.3536,1.4242,22.7
+t_act_sh_r_at50,0.2137,1.2383,36.4
