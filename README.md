@@ -255,7 +255,7 @@ application to ensure reproducibility.
 ### Classification
 
 ```bash
-python3 classification_analysis.py
+python3 -m analysis.classification_analysis
 ```
 
 Includes:
@@ -268,7 +268,7 @@ Includes:
 ### Clustering
 
 ```bash
-python3 clustering_analysis.py
+python3 -m analysis.clustering_analysis
 ```
 
 Includes:
@@ -282,7 +282,7 @@ Includes:
 ### Scoring
 
 ```bash
-python3 scoring_analysis.py
+python3 -m analysis.scoring_analysis
 ```
 
 Includes:
