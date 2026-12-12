@@ -11,8 +11,7 @@ Keeping the original datasets unchanged.
 #          "real/csv/fail/episode_001.csv": "Ambiguous outcome",
 
 EXCLUDED_EPISODES = {
-    # Real dataset
-
-    # Simulation dataset
-
+    "simulation/csv/fail/episode_000025.csv",
+    "simulation/csv/success/episode_000049.csv",
+    "simulation/csv/success/episode_000052.csv",
 }   
