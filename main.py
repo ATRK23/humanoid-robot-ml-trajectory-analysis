@@ -2,9 +2,10 @@ from pathlib import Path
 import pandas as pd
 
 from src.preprocess import preprocess_episode
-from src.feature_extraction import extract_features, analyze_features
+from src.feature_extraction import FEATURES, extract_features, analyze_features
 from data.excluded_episodes import EXCLUDED_EPISODES
 
+import numpy as np
 
 DATA_DIR = Path("data")
 
@@ -55,5 +56,12 @@ if __name__ == "__main__":
 
     print("\nMissing values:")
     print(df.isna().sum())
+    
+    print("\nNumber of features:", len(FEATURES))
+    print("\nFeature statistics:")
+    print(df[FEATURES].describe().round(3))
+    
+    print("All features are finite:",
+      np.isfinite(df[FEATURES].to_numpy()).all())
     
     #analyze_features(df)
