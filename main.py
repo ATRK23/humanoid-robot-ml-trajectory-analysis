@@ -3,6 +3,18 @@ import pandas as pd
 
 from src.preprocess import preprocess_episode
 from src.feature_extraction import FEATURES, extract_features, analyze_features
+from src.classifier import (
+    evaluate_classifiers,
+    evaluate_ablation,
+    evaluate_cross_domain,
+    evaluate_nested_cv
+)
+from src.classifier import (
+    train_final_classifier,
+    predict_episode
+)
+
+
 from data.excluded_episodes import EXCLUDED_EPISODES
 
 import numpy as np
@@ -63,5 +75,48 @@ if __name__ == "__main__":
     
     print("All features are finite:",
       np.isfinite(df[FEATURES].to_numpy()).all())
+    
+    # Baseline classification
+    evaluate_classifiers(df)
+
+    # Feature ablation and combinations
+    evaluate_ablation(df)
+
+    # Cross-domain validation: all features
+    print("\n--- Cross-domain: All features ---")
+    evaluate_cross_domain(df)
+
+    # Cross-domain validation: arm features
+    arm_features = [
+        f for f in FEATURES
+        if f.startswith("arm_")
+    ]
+
+    print("\n--- Cross-domain: Arm features ---")
+    evaluate_cross_domain(df, arm_features)
+    
+        # Previous experiments
+    # evaluate_classifiers(df)
+    # evaluate_ablation(df)
+    # evaluate_cross_domain(df)
+
+    # Nested cross-validation
+    evaluate_nested_cv(df)
+    
+        # Final classifier
+    model = train_final_classifier(df)
+
+    # Prediction test on one CSV
+    test_file = next(
+        (DATA_DIR / "real" / "csv" / "success").glob("*.csv")
+    )
+
+    result = predict_episode(model, test_file)
+
+    print("\nPrediction example:")
+    print("Episode:", test_file.name)
+
+    for key, value in result.items():
+        print(f"{key}: {value}")
     
     #analyze_features(df)
