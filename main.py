@@ -4,25 +4,11 @@ import pandas as pd
 
 from data.excluded_episodes import EXCLUDED_EPISODES
 
-from src.preprocess import (
-    load_active_trajectory,
-    resample_trajectory
-)
+from src.preprocess import load_active_trajectory, resample_trajectory
 from src.feature_extraction import extract_features
-from src.classifier import (
-    train_classifiers,
-    predict_episode,
-    fit_success_calibrator
-)
-from src.clustering import (
-    train_clustering,
-    predict_cluster
-)
-from src.scoring import (
-    prepare_motion,
-    fit_score_reference,
-    compute_score
-)
+from src.classifier import train_classifiers, predict_episode, fit_success_calibrator
+from src.clustering import train_clustering, predict_cluster
+from src.scoring import prepare_motion, fit_score_reference, compute_score
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
 
@@ -42,20 +28,14 @@ def load_dataset(include_motions=False):
 
             for file in sorted(folder.glob("*.csv")):
 
-                relative_path = file.relative_to(
-                    DATA_DIR
-                ).as_posix()
+                relative_path = file.relative_to(DATA_DIR).as_posix()
 
                 if relative_path in EXCLUDED_EPISODES:
                     continue
 
-                trajectory, active_arm, duration = (
-                    load_active_trajectory(file)
-                )
+                trajectory, active_arm, duration = (load_active_trajectory(file))
 
-                features = extract_features(
-                    resample_trajectory(trajectory)
-                )
+                features = extract_features(resample_trajectory(trajectory))
 
                 features.update({
                     "episode": file.stem,
@@ -68,14 +48,10 @@ def load_dataset(include_motions=False):
                 episodes.append(features)
 
                 if include_motions:
-                    motions.append(
-                        prepare_motion(trajectory)
-                    )
+                    motions.append(prepare_motion(trajectory))
 
     if not episodes:
-        raise ValueError(
-            f"No training episodes found in {DATA_DIR}"
-        )
+        raise ValueError(f"No training episodes found in {DATA_DIR}")
 
     df = pd.DataFrame(episodes)
 
@@ -86,9 +62,7 @@ def load_dataset(include_motions=False):
 
 
 def main():
-    parser = argparse.ArgumentParser(
-        description="Robot trajectory analysis"
-    )
+    parser = argparse.ArgumentParser(description="Robot trajectory analysis")
 
     parser.add_argument(
         "csv",
@@ -109,31 +83,21 @@ def main():
     # Classification
     models = train_classifiers(df)
 
-    calibrator = fit_success_calibrator(
-        models["SVM"], df
-    )
+    calibrator = fit_success_calibrator(models["SVM"], df)
 
     # Clustering
     cluster_model = train_clustering(df)
 
     # Scoring references
-    score_reference = fit_score_reference(
-        motions,
-        df["label"].to_numpy()
-    )
+    score_reference = fit_score_reference(motions, df["label"].to_numpy())
 
-    print(
-        f"Models trained on {len(df)} episodes."
-    )
+    print(f"Models trained on {len(df)} episodes.")
 
     # Analyze unknown episodes
     for csv_path in args.csv:
         result = predict_episode(models, csv_path)
 
-        cluster_result = predict_cluster(
-            cluster_model,
-            result["features"]
-        )
+        cluster_result = predict_cluster(cluster_model, result["features"])
 
         probability = float(
             calibrator.predict_proba(
@@ -141,19 +105,12 @@ def main():
             )[0, 1]
         )
 
-        motion = prepare_motion(
-            result["trajectory"]
-        )
+        motion = prepare_motion(result["trajectory"])
 
-        score_result = compute_score(
-            motion,
-            probability,
-            score_reference
-        )
+        score_result = compute_score(motion, probability, score_reference)
 
         # Results
         print(f"\nEpisode: {csv_path}")
-
         print("\nClassification:")
 
         for name, prediction in result["predictions"].items():
