@@ -1,0 +1,26 @@
+episode,svm,random_forest,logistic_regression,final_prediction,decision_score,success_probability,cluster,behavior,quality_score,smoothness,path_economy,terminal_stability,active_arm,duration_seconds
+data/test_data/episode_000001.csv,Success,Fail,Fail,Success,0.1940,0.5242,0,"Moderate arm motion, stable final hand",57.6492,86.5744,79.8413,94.1290,right,16.0127
+data/test_data/episode_000002.csv,Success,Success,Fail,Success,0.1489,0.5148,0,"Moderate arm motion, stable final hand",56.2896,86.9320,89.1632,74.9187,left,11.1708
+data/test_data/episode_000003.csv,Success,Success,Fail,Success,0.0723,0.4990,0,"Moderate arm motion, stable final hand",54.1617,64.6716,71.6371,100.0000,right,21.1600
+data/test_data/episode_000004.csv,Fail,Fail,Fail,Fail,-1.4022,0.2272,1,High final hand variability,26.6732,42.0162,93.6433,21.8850,left,13.9635
+data/test_data/episode_000005.csv,Success,Success,Success,Success,0.7607,0.6378,1,High final hand variability,62.7968,67.9459,75.7678,29.5979,left,12.0301
+data/test_data/episode_000006.csv,Fail,Fail,Fail,Fail,-0.3263,0.4173,1,High final hand variability,44.0077,58.7900,93.1682,25.6631,left,12.4597
+data/test_data/episode_000007.csv,Success,Success,Success,Success,0.9700,0.6768,0,"Moderate arm motion, stable final hand",70.1312,64.6423,94.1896,99.2212,right,18.7699
+data/test_data/episode_000008.csv,Fail,Fail,Fail,Fail,-0.6851,0.3473,0,"Moderate arm motion, stable final hand",41.3611,72.8057,64.1873,98.0182,right,19.6563
+data/test_data/episode_000009.csv,Fail,Fail,Success,Fail,-0.2081,0.4413,0,"Moderate arm motion, stable final hand",47.1474,83.1340,87.5112,23.0257,left,11.3856
+data/test_data/episode_000010.csv,Success,Fail,Success,Success,0.5866,0.6039,0,"Moderate arm motion, stable final hand",63.1117,100.0000,93.2091,41.0740,left,9.1300
+data/test_data/episode_000011.csv,Success,Success,Success,Success,0.5580,0.5982,1,High final hand variability,53.3238,0.0000,0.0000,49.5316,left,17.0784
+data/test_data/episode_000012.csv,Success,Success,Success,Success,0.9614,0.6752,0,"Moderate arm motion, stable final hand",66.6264,19.1695,85.1593,93.5606,right,23.5859
+data/test_data/episode_000013.csv,Fail,Fail,Fail,Fail,-0.4449,0.3937,0,"Moderate arm motion, stable final hand",42.1184,3.2665,86.5375,100.0000,right,26.4232
+data/test_data/episode_000014.csv,Fail,Success,Fail,Fail,-0.3989,0.4028,0,"Moderate arm motion, stable final hand",44.2695,43.3746,60.8980,99.9089,right,23.0934
+data/test_data/episode_000015.csv,Fail,Fail,Fail,Fail,-0.6405,0.3558,2,Extensive arm motion,39.0634,26.2947,56.3238,99.8585,right,22.1267
+data/test_data/episode_000016.csv,Success,Fail,Success,Success,0.9199,0.6676,0,"Moderate arm motion, stable final hand",68.3781,78.5885,50.5852,97.8513,right,16.8611
+data/test_data/episode_000017.csv,Success,Success,Fail,Success,0.3309,0.5523,0,"Moderate arm motion, stable final hand",57.5187,27.1833,99.5536,99.1968,right,22.6638
+data/test_data/episode_000018.csv,Success,Success,Success,Success,1.0927,0.6986,1,High final hand variability,67.2108,90.2327,60.4903,0.0000,left,10.2041
+data/test_data/episode_000019.csv,Success,Fail,Fail,Success,0.2503,0.5358,0,"Moderate arm motion, stable final hand",57.5669,89.0201,49.2786,94.2919,right,16.9671
+data/test_data/episode_000020.csv,Success,Success,Fail,Success,0.6289,0.6122,0,"Moderate arm motion, stable final hand",65.0615,94.3161,64.7336,95.4884,right,16.0043
+data/test_data/episode_000021.csv,Success,Fail,Success,Success,0.0120,0.4865,1,High final hand variability,48.9481,77.8100,73.1005,0.0000,left,10.6337
+data/test_data/episode_000022.csv,Fail,Fail,Fail,Fail,-1.0000,0.2908,2,Extensive arm motion,34.3354,70.8528,10.2233,99.0775,right,18.7699
+data/test_data/episode_000023.csv,Success,Success,Success,Success,1.0192,0.6856,2,Extensive arm motion,64.8389,73.4362,53.5768,0.2961,left,10.8485
+data/test_data/episode_000024.csv,Fail,Fail,Fail,Fail,-1.0512,0.2822,2,Extensive arm motion,29.9621,18.7573,0.0000,97.0432,right,23.0934
+data/test_data/episode_000025.csv,Fail,Fail,Fail,Fail,-1.1273,0.2696,0,"Moderate arm motion, stable final hand",34.1837,68.7860,53.5968,99.9431,right,20.5156
